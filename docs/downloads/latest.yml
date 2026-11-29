@@ -1,8 +1,8 @@
-version: 1.0.70
+version: 1.0.71
 files:
-  - url: Marsana Launcher-1.0.70-win-x64.exe
-    sha512: q1gzO84y3nOBT/IrbqpNnmGBeqZ/li3T0ZM72jvrT4z1mX8pTSayY03wVl/lSJHL+O50WtVqLEyH7jEbFJdyww==
-    size: 100029064
-path: Marsana Launcher-1.0.70-win-x64.exe
-sha512: q1gzO84y3nOBT/IrbqpNnmGBeqZ/li3T0ZM72jvrT4z1mX8pTSayY03wVl/lSJHL+O50WtVqLEyH7jEbFJdyww==
-releaseDate: '2026-11-23T16:38:46.829Z'
+  - url: Marsana Launcher-1.0.71-win-x64.exe
+    sha512: JikNFvaNdUPYZE/DEEb5/LYdFCphANJKnAxtr7SB+5oGR8uJkh6oKTWOSu0vTJp1KcnEY0vmITIp2XtOJn3W9A==
+    size: 99601825
+path: Marsana Launcher-1.0.71-win-x64.exe
+sha512: JikNFvaNdUPYZE/DEEb5/LYdFCphANJKnAxtr7SB+5oGR8uJkh6oKTWOSu0vTJp1KcnEY0vmITIp2XtOJn3W9A==
+releaseDate: '2026-11-29T19:27:30.250Z'
