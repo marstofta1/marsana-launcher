@@ -60,10 +60,10 @@ const CREATE_DOWNLOAD_CONCURRENCY = 6;
 const CREATE_BUNDLED_ADDONS = Object.freeze([
   Object.freeze({
     slug: 'create-engines',
-    file: 'create_engines-1.21.1-0.1.1.jar',
-    bundled: 'create-addons/create_engines-1.21.1-0.1.1.jar',
+    file: 'create_enginetics-1.21.1-0.1.1.jar',
+    bundled: 'create-addons/create_enginetics-1.21.1-0.1.1.jar',
     sha512:
-      'c6244f23928ca16945204748f7ecc6e3030443c6c20f59e7a6049431ba038bc7fb3b7ee8a3b65d95656a85a3faac6bb5d10c3d5c21d4fbc5b951297a1dccff84',
+      '6ed20b827a33f60a597f3788e1deb0e4c0462f6f01c43c2c7598eacbb7c1dadb723be7f2abccb4915149c58fb72d24146da772b75ddc96cea3378693e709fc19',
   }),
 ]);
 // Arayüzden tek tek açılıp kapatılabilen eklentiler (src/shared/createAddons.js ile aynı id'ler).

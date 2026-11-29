@@ -20,7 +20,7 @@ const UA = { headers: { 'User-Agent': 'marsana-launcher-dev' } };
 const FIXED_SLUGS = new Set(['create', 'azimuth-api']);
 const FIXED_CATEGORIES = new Set(['library', 'optimization']);
 // shaderStackService CREATE_BUNDLED_ADDONS ile aynı slug'lar.
-const BUNDLED_TOGGLEABLE = [{ id: 'create-engines', name: 'Create: Engines' }];
+const BUNDLED_TOGGLEABLE = [{ id: 'create-engines', name: 'Create: Enginetics' }];
 
 async function getJson(url) {
   const res = await fetch(url, UA);

@@ -105,7 +105,7 @@ export const CREATE_ADDONS = Object.freeze([
   },
   {
     "id": "create-engines",
-    "name": "Create: Engines"
+    "name": "Create: Enginetics"
   },
   {
     "id": "escalated",
