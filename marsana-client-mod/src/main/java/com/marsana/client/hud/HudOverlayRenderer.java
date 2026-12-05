@@ -3,6 +3,7 @@ package com.marsana.client.hud;
 import com.marsana.client.MarsanaClientMod;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
@@ -14,6 +15,9 @@ import org.lwjgl.glfw.GLFW;
 
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
 public final class HudOverlayRenderer {
     /** Minecraft 26.x metin rengi ARGB (alfa zorunlu; 0xFFFFFF yaziyi gorunmez yapar). */
@@ -28,6 +32,7 @@ public final class HudOverlayRenderer {
     private static int frameCounter;
     private static int lastFps;
     private static long lastFpsTime;
+    private static Boolean minimapLoaded;
 
     private HudOverlayRenderer() {}
 
@@ -50,37 +55,34 @@ public final class HudOverlayRenderer {
 
         int sw = client.getWindow().getGuiScaledWidth();
         int sh = client.getWindow().getGuiScaledHeight();
-        int stackRow = HudFeatureRegistry.isEnabled(HudFeatureIds.FPS) ? 1 : 0;
-
+        List<String> info = new ArrayList<>();
         if (HudFeatureRegistry.isEnabled(HudFeatureIds.FPS)) {
-            drawTopLeftStack(graphics, client, sw, 0, "FPS: " + lastFps);
+            info.add("FPS: " + lastFps);
         }
         if (HudFeatureRegistry.isEnabled(HudFeatureIds.PING)) {
             int ping = 0;
             if (client.getConnection() != null) {
-                var info = client.getConnection().getPlayerInfo(player.getUUID());
-                if (info != null) {
-                    ping = info.getLatency();
+                var playerInfo = client.getConnection().getPlayerInfo(player.getUUID());
+                if (playerInfo != null) {
+                    ping = playerInfo.getLatency();
                 }
             }
-            drawTopLeftStack(graphics, client, sw, stackRow++, "Ping: " + ping + "ms");
+            info.add("Ping: " + ping + "ms");
         }
         if (HudFeatureRegistry.isEnabled(HudFeatureIds.COORDS)) {
             BlockPos pos = player.blockPosition();
-            drawTopLeftStack(graphics, client, sw, stackRow++,
-                String.format("XYZ: %d / %d / %d", pos.getX(), pos.getY(), pos.getZ()));
+            info.add(String.format("XYZ: %d / %d / %d", pos.getX(), pos.getY(), pos.getZ()));
         }
         if (HudFeatureRegistry.isEnabled(HudFeatureIds.CLOCK)) {
             // Bilgisayarin yerel (gercek hayat) saati; oyun ici gun/gece saati degil.
-            drawTopLeftStack(graphics, client, sw, stackRow++, "Saat: " + LocalTime.now().format(CLOCK_FMT));
+            info.add("Saat: " + LocalTime.now().format(CLOCK_FMT));
         }
         if (HudFeatureRegistry.isEnabled(HudFeatureIds.SPEED)) {
             // 1 blok = 1 metre -> 1000 blok = 1 km
-            drawTopLeftStack(graphics, client, sw, stackRow++,
-                String.format(java.util.Locale.ROOT, "Hiz: %.1f km/s", SpeedTracker.kmh()));
+            info.add(String.format(Locale.ROOT, "Hiz: %.1f km/s", SpeedTracker.kmh()));
         }
         if (HudFeatureRegistry.isEnabled(HudFeatureIds.COMPASS)) {
-            drawTopLeftStack(graphics, client, sw, stackRow++, directionLabel(player.getYRot()));
+            info.add(directionLabel(player.getYRot()));
         }
 
         // Sag-ust sutun: once CPS (en ust), sonra zirh onun ALTINDAN baslar. Eskiden
@@ -90,6 +92,19 @@ public final class HudOverlayRenderer {
             String cps = "CPS: " + CpsTracker.leftCps() + " | " + CpsTracker.rightCps();
             graphics.text(client.font, cps, sw - client.font.width(cps) - 4, rightY, TEXT_WHITE);
             rightY += 10;
+        }
+
+        // Xaero's Minimap varsayilan olarak sol ustte durur; bilgi satirlari haritanin
+        // uzerine binmesin diye o yukluyken sag sutuna (CPS'in altina) tasinir.
+        if (minimapOnLeft()) {
+            for (String line : info) {
+                graphics.text(client.font, line, sw - client.font.width(line) - 4, rightY, TEXT_WHITE);
+                rightY += 10;
+            }
+        } else {
+            for (int i = 0; i < info.size(); i++) {
+                graphics.text(client.font, info.get(i), 4, 4 + i * 10, TEXT_WHITE);
+            }
         }
 
         if (HudFeatureRegistry.isEnabled(HudFeatureIds.ARMOR)) {
@@ -112,8 +127,12 @@ public final class HudOverlayRenderer {
         }
     }
 
-    private static void drawTopLeftStack(GuiGraphicsExtractor graphics, Minecraft client, int sw, int row, String text) {
-        graphics.text(client.font, text, 4, 4 + row * 10, TEXT_WHITE);
+    private static boolean minimapOnLeft() {
+        if (minimapLoaded == null) {
+            FabricLoader loader = FabricLoader.getInstance();
+            minimapLoaded = loader.isModLoaded("xaerominimap") || loader.isModLoaded("xaerominimapfair");
+        }
+        return minimapLoaded;
     }
 
     private static void updateFps() {
