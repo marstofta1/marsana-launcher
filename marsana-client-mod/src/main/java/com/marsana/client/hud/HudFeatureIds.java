@@ -11,6 +11,7 @@ public final class HudFeatureIds {
     public static final String ARMOR = PREFIX + "armor";
     public static final String PING = PREFIX + "ping";
     public static final String CLOCK = PREFIX + "clock";
+    public static final String SPEED = PREFIX + "speed";
     public static final String COMPASS = PREFIX + "compass";
     public static final String TOGGLE_SPRINT = PREFIX + "toggle-sprint";
     public static final String CROSSHAIR = PREFIX + "crosshair";
