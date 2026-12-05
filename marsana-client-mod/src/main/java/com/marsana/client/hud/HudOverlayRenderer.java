@@ -36,6 +36,7 @@ public final class HudOverlayRenderer {
         // CHAT oncesi katman sohbet girisini bozuyor; CHAT sonrasina tasindi.
         HudElementRegistry.attachElementAfter(VanillaHudElements.CHAT, hudId, HudOverlayRenderer::render);
         CpsTracker.register();
+        SpeedTracker.register();
     }
 
     private static void render(GuiGraphicsExtractor graphics, net.minecraft.client.DeltaTracker tickCounter) {
@@ -70,7 +71,13 @@ public final class HudOverlayRenderer {
                 String.format("XYZ: %d / %d / %d", pos.getX(), pos.getY(), pos.getZ()));
         }
         if (HudFeatureRegistry.isEnabled(HudFeatureIds.CLOCK)) {
-            drawTopLeftStack(graphics, client, sw, stackRow++, LocalTime.now().format(CLOCK_FMT));
+            // Bilgisayarin yerel (gercek hayat) saati; oyun ici gun/gece saati degil.
+            drawTopLeftStack(graphics, client, sw, stackRow++, "Saat: " + LocalTime.now().format(CLOCK_FMT));
+        }
+        if (HudFeatureRegistry.isEnabled(HudFeatureIds.SPEED)) {
+            // 1 blok = 1 metre -> 1000 blok = 1 km
+            drawTopLeftStack(graphics, client, sw, stackRow++,
+                String.format(java.util.Locale.ROOT, "Hiz: %.1f km/s", SpeedTracker.kmh()));
         }
         if (HudFeatureRegistry.isEnabled(HudFeatureIds.COMPASS)) {
             drawTopLeftStack(graphics, client, sw, stackRow++, directionLabel(player.getYRot()));
