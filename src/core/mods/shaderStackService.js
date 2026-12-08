@@ -63,7 +63,7 @@ const CREATE_BUNDLED_ADDONS = Object.freeze([
     file: 'create_enginetics-1.21.1-0.1.1.jar',
     bundled: 'create-addons/create_enginetics-1.21.1-0.1.1.jar',
     sha512:
-      '6f17f3cefe498d4a40f6768e534dad09e779d8e55818d17b39dc41695f79ead1b6e84aa18fd2af953b51324e6984351ae307fd83f22306a35f75ec91dc4acab8',
+      '123dcbf0695698418e030a04a52c8c7d08d253e33e0b72c639acbfa012d4023237cef8059c0e442800ea407583765258b36828ecca260d905585b2f5f889f9cf',
   }),
 ]);
 // Arayüzden tek tek açılıp kapatılabilen eklentiler (src/shared/createAddons.js ile aynı id'ler).
