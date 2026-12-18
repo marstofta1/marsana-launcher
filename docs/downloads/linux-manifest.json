@@ -1,82 +1,82 @@
 {
-  "version": "1.0.73",
-  "releaseVersion": "1.0.73",
+  "version": "1.0.74",
+  "releaseVersion": "1.0.74",
   "note": "AppImage x86_64 — çoğu dağıtımda çalışır. İlk çalıştırmadan önce: chmod +x Marsana*.AppImage",
-  "source": "Marsana.Launcher-1.0.73-linux.AppImage",
-  "sourceUrl": "https://github.com/marstofta1/marsana-launcher/releases/download/v1.0.73/Marsana.Launcher-1.0.73-linux.AppImage",
+  "source": "Marsana.Launcher-1.0.74-linux.AppImage",
+  "sourceUrl": "https://github.com/marstofta1/marsana-launcher/releases/download/v1.0.74/Marsana.Launcher-1.0.74-linux.AppImage",
   "sourceType": "remote",
   "platforms": [
     {
       "id": "ubuntu",
       "title": "Ubuntu",
-      "url": "https://github.com/marstofta1/marsana-launcher/releases/download/v1.0.73/Marsana.Launcher-1.0.73-linux.AppImage",
-      "downloadName": "Marsana-Launcher-1.0.73-ubuntu.AppImage",
+      "url": "https://github.com/marstofta1/marsana-launcher/releases/download/v1.0.74/Marsana.Launcher-1.0.74-linux.AppImage",
+      "downloadName": "Marsana-Launcher-1.0.74-ubuntu.AppImage",
       "badge": "Önerilen",
       "badgeClass": "ready",
-      "note": ".AppImage · x86_64 · v1.0.73"
+      "note": ".AppImage · x86_64 · v1.0.74"
     },
     {
       "id": "mint",
       "title": "Linux Mint",
-      "url": "https://github.com/marstofta1/marsana-launcher/releases/download/v1.0.73/Marsana.Launcher-1.0.73-linux.AppImage",
-      "downloadName": "Marsana-Launcher-1.0.73-mint.AppImage",
+      "url": "https://github.com/marstofta1/marsana-launcher/releases/download/v1.0.74/Marsana.Launcher-1.0.74-linux.AppImage",
+      "downloadName": "Marsana-Launcher-1.0.74-mint.AppImage",
       "badge": "Önerilen",
       "badgeClass": "ready",
-      "note": ".AppImage · x86_64 · v1.0.73"
+      "note": ".AppImage · x86_64 · v1.0.74"
     },
     {
       "id": "debian",
       "title": "Debian",
-      "url": "https://github.com/marstofta1/marsana-launcher/releases/download/v1.0.73/Marsana.Launcher-1.0.73-linux.AppImage",
-      "downloadName": "Marsana-Launcher-1.0.73-debian.AppImage",
+      "url": "https://github.com/marstofta1/marsana-launcher/releases/download/v1.0.74/Marsana.Launcher-1.0.74-linux.AppImage",
+      "downloadName": "Marsana-Launcher-1.0.74-debian.AppImage",
       "badge": "Desteklenir",
       "badgeClass": "ready",
-      "note": ".AppImage · x86_64 · v1.0.73"
+      "note": ".AppImage · x86_64 · v1.0.74"
     },
     {
       "id": "fedora",
       "title": "Fedora",
-      "url": "https://github.com/marstofta1/marsana-launcher/releases/download/v1.0.73/Marsana.Launcher-1.0.73-linux.AppImage",
-      "downloadName": "Marsana-Launcher-1.0.73-fedora.AppImage",
+      "url": "https://github.com/marstofta1/marsana-launcher/releases/download/v1.0.74/Marsana.Launcher-1.0.74-linux.AppImage",
+      "downloadName": "Marsana-Launcher-1.0.74-fedora.AppImage",
       "badge": "Önerilen",
       "badgeClass": "ready",
-      "note": ".AppImage · x86_64 · v1.0.73"
+      "note": ".AppImage · x86_64 · v1.0.74"
     },
     {
       "id": "manjaro",
       "title": "Manjaro",
-      "url": "https://github.com/marstofta1/marsana-launcher/releases/download/v1.0.73/Marsana.Launcher-1.0.73-linux.AppImage",
-      "downloadName": "Marsana-Launcher-1.0.73-manjaro.AppImage",
+      "url": "https://github.com/marstofta1/marsana-launcher/releases/download/v1.0.74/Marsana.Launcher-1.0.74-linux.AppImage",
+      "downloadName": "Marsana-Launcher-1.0.74-manjaro.AppImage",
       "badge": "Desteklenir",
       "badgeClass": "ready",
-      "note": ".AppImage · x86_64 · v1.0.73"
+      "note": ".AppImage · x86_64 · v1.0.74"
     },
     {
       "id": "mxlinux",
       "title": "MX Linux",
-      "url": "https://github.com/marstofta1/marsana-launcher/releases/download/v1.0.73/Marsana.Launcher-1.0.73-linux.AppImage",
-      "downloadName": "Marsana-Launcher-1.0.73-mxlinux.AppImage",
+      "url": "https://github.com/marstofta1/marsana-launcher/releases/download/v1.0.74/Marsana.Launcher-1.0.74-linux.AppImage",
+      "downloadName": "Marsana-Launcher-1.0.74-mxlinux.AppImage",
       "badge": "Desteklenir",
       "badgeClass": "legacy",
-      "note": ".AppImage · x86_64 · v1.0.73"
+      "note": ".AppImage · x86_64 · v1.0.74"
     },
     {
       "id": "solus",
       "title": "Solus",
-      "url": "https://github.com/marstofta1/marsana-launcher/releases/download/v1.0.73/Marsana.Launcher-1.0.73-linux.AppImage",
-      "downloadName": "Marsana-Launcher-1.0.73-solus.AppImage",
+      "url": "https://github.com/marstofta1/marsana-launcher/releases/download/v1.0.74/Marsana.Launcher-1.0.74-linux.AppImage",
+      "downloadName": "Marsana-Launcher-1.0.74-solus.AppImage",
       "badge": "Desteklenir",
       "badgeClass": "legacy",
-      "note": ".AppImage · x86_64 · v1.0.73"
+      "note": ".AppImage · x86_64 · v1.0.74"
     },
     {
       "id": "elementary",
       "title": "Elementary OS",
-      "url": "https://github.com/marstofta1/marsana-launcher/releases/download/v1.0.73/Marsana.Launcher-1.0.73-linux.AppImage",
-      "downloadName": "Marsana-Launcher-1.0.73-elementary.AppImage",
+      "url": "https://github.com/marstofta1/marsana-launcher/releases/download/v1.0.74/Marsana.Launcher-1.0.74-linux.AppImage",
+      "downloadName": "Marsana-Launcher-1.0.74-elementary.AppImage",
       "badge": "Desteklenir",
       "badgeClass": "ready",
-      "note": ".AppImage · x86_64 · v1.0.73"
+      "note": ".AppImage · x86_64 · v1.0.74"
     }
   ]
 }

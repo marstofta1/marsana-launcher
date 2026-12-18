@@ -13,7 +13,11 @@ const schematicFarmModService = require('./schematicFarmModService');
 const modIsolationService = require('./modIsolationService');
 const hudDepsService = require('./hudDepsService');
 const modCompatibilityService = require('./modCompatibilityService');
-const { CLIENT_HUD_MOD_SLUGS, CLIENT_HUD_REQUIRED_SLUGS } = require('../../shared/clientHudModRegistry');
+const {
+  CLIENT_HUD_MOD_SLUGS,
+  CLIENT_HUD_REQUIRED_SLUGS,
+  RETIRED_CLIENT_HUD_JAR_TESTS,
+} = require('../../shared/clientHudModRegistry');
 const { MARSANA_SERVER_PINNED_MODS } = require('../../shared/marsanaServer');
 const { CREATE_PACK } = require('../../shared/createPack');
 // O4 — Modrinth sürüm-seçim mantığı ayrı, bağımsız test edilebilir modüle taşındı.
@@ -37,11 +41,13 @@ const {
 
 const BUNDLE_FILE = '.marsana-mod-bundle.json';
 const READY_FILE = '.marsana-shader-ready.json';
+// 50: Dynamic Crosshair client HUD paketinden cikarildi (26.1.2'de mixin crash'i).
+// Bump, kurulu paketlerde yeniden kurulumu ve eski jar'in silinmesini zorlar.
 // 49: forge-config-api-port slug duzeltmesi. Onceki buggy reconcile, zaten
 // cokmus kullanicilarda forgeconfigapiport'suz "hazir" bir bundle birakiyordu;
 // bump olmadan cachedReady o onbellegi gecerli sayip reconcile'i atlar ve crash
 // surerdi. Bump, sonraki acilista yeniden cozumleme + reconcile'i zorlar.
-const SHADER_BUNDLE_VERSION = 49;
+const SHADER_BUNDLE_VERSION = 50;
 
 // Anchor mod'ları önce yazıyoruz; dependency çözümlemesi onlardan başlar,
 // böylece Iris/Continuity istedikleri Sodium sürümünü kilitler.
@@ -1162,6 +1168,16 @@ function createShaderStackService({ httpClient, fabricInstaller, modrinthClient,
     for (const jar of prev.jars || []) removeIfExists(path.join(modsDir, jar));
     for (const pack of prev.shaderpacks || []) removeIfExists(path.join(shaderpacksDir, pack));
     for (const pack of prev.resourcepacks || []) removeIfExists(path.join(resourcepacksDir, pack));
+  }
+
+  // Paketten çıkarılmış ve oyunu çökerten modlar: bundle listesinde olmasalar da silinir.
+  function removeRetiredClientHudJars(modsDir) {
+    if (!fs.existsSync(modsDir)) return;
+    for (const entry of fs.readdirSync(modsDir)) {
+      if (RETIRED_CLIENT_HUD_JAR_TESTS.some((re) => re.test(entry))) {
+        removeIfExists(path.join(modsDir, entry));
+      }
+    }
   }
 
   // Mojang'ın base sürümleri (1.20, 1.21, 1.19) için mod ekosistemi genelde
@@ -2434,6 +2450,7 @@ function createShaderStackService({ httpClient, fabricInstaller, modrinthClient,
     status('Mod profili: seçilen modlar indiriliyor...');
     cleanupPreviousBundle({ modsDir, shaderpacksDir, resourcepacksDir });
     removeIncompatiblePolytoneJars(modsDir, gameVersion);
+    removeRetiredClientHudJars(modsDir);
 
     let optifineMeta = null;
     if (presets.optifine) {
