@@ -171,6 +171,8 @@ function parseJarMinecraftVersionTag(filename) {
     /(?:^|[^0-9])mc(\d+\.\d+(?:\.\d+)?)/i,
     /_(\d+\.\d+\.\d+)/,
     /-(\d+\.\d+\.\d+)(?:-|$)/,
+    // Iki parcali 26.x etiketi: entity_model_features-3.3.16-26.2-fabric
+    /-(26\.\d+)(?:-|$)/,
   ];
   for (const re of patterns) {
     const m = lower.match(re);
@@ -453,6 +455,10 @@ function evaluateMcDependency(dep, gameVersion) {
     (b) => typeof b === 'string' && b.trim()
   );
   if (branches.length === 0) return 'unknown';
+  // "*" (ya da ">=0") hicbir sey soylemez: EMF/ETF gibi modlar her surumde "*" yazar ama
+  // 26.2 icin derlenmis jar 26.4.1'de Mixin hatasiyla cokertir. Boyle dalda 'unknown'
+  // donup dosya-adi sezgisine (…-26.2-fabric.jar) birakiyoruz.
+  if (branches.every((b) => /^\s*(\*|>=\s*0(\.0)*)\s*$/.test(b))) return 'unknown';
   let sawUnknown = false;
   let sawNoMatch = false;
   for (const branch of branches) {
