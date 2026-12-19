@@ -446,7 +446,12 @@ test('modCompat: 26.1-özel bağımlılık 26.2 oyunda incompatible', () => {
 });
 
 test('modCompat: çözülemeyen/eksik bağımlılık unknown (geçerli mod yanlış silinmez)', () => {
-  assert.strictEqual(modCompat.evaluateMcDependency('*', '26.1.2'), 'compatible');
+  assert.strictEqual(modCompat.evaluateMcDependency('*', '26.1.2'), 'unknown');
+  assert.strictEqual(modCompat.evaluateMcDependency(['*'], '26.4.1'), 'unknown');
+  // EMF/ETF: depends.minecraft "*" ama jar 26.2 icin; 26.4.1'de dosya adi elemeli.
+  assert.strictEqual(modCompat.isJarFilenameIncompatibleWithGame('entity_model_features-3.3.16-26.2-fabric.jar', '26.4.1'), true);
+  assert.strictEqual(modCompat.isJarFilenameIncompatibleWithGame('entity_texture_features-7.2.10-26.2-fabric.jar', '26.4.1'), true);
+  assert.strictEqual(modCompat.isJarFilenameIncompatibleWithGame('entity_model_features-3.3.16-26.2-fabric.jar', '26.2'), false);
   assert.strictEqual(modCompat.evaluateMcDependency(undefined, '26.1.2'), 'unknown');
   assert.strictEqual(modCompat.evaluateMcDependency('>=çöp', '26.1.2'), 'unknown');
   // AND'de bir terim çözülemezse ve hiçbir terim kesin başarısız değilse => unknown
